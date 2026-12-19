@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/weekday_publish/
+**/Properties/PublishProfiles/
+**/*.user
+.git/
+publish/
+*.zip

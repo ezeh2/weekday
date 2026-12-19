@@ -6,7 +6,13 @@
 /src/WeekDayWebApplication/.vs
 /src/WeekDayWebApplication/WeekDayWebApplication/bin
 /src/WeekDayWebApplication/WeekDayWebApplication/obj
+/src/WeekDayWebApplication/WeekDayWebApplication.Tests/bin/
+/src/WeekDayWebApplication/WeekDayWebApplication.Tests/obj/
 
 /src/WeekDayWebApplication/WeekDayWebApplication/WeekDayWebApplication.csproj.user
 /src/WeekDayWebApplication/WeekDayWebApplication/Properties/PublishProfiles
 /.vs
+weekday_publish.zip
+/publish/
+
+
