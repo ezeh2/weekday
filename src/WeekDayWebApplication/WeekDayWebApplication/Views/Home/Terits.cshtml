@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Terits";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/terits.css" asp-append-version="true" />
+}
+
+<main class="terits">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="arcade">
+        <section class="stats">
+            <h1 aria-label="Terits">
+                <svg viewBox="0 0 220 50" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="chrome" x2="0" y2="1">
+                            <stop stop-color="white" />
+                            <stop offset=".49" stop-color="#a3faff" />
+                            <stop offset=".5" stop-color="#42c8ff" />
+                            <stop offset="1" stop-color="#4087ff" />
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(10 2) skewX(-12)" fill="url(#chrome)">
+                        <path d="M0 0H35V10H23V42H11V10H0Z"/>
+                        <path d="M39 0H70V9H50V16H66V25H50V33H70V42H39Z"/>
+                        <path fill-rule="evenodd" d="M75 0H103V5H109V22H103V28H109V42H97V29H86V42H75ZM86 9V19H98V9Z"/>
+                        <path d="M114 0H125V42H114Z"/>
+                        <path d="M130 0H165V10H153V42H141V10H130Z"/>
+                        <path d="M174 0H204V9H180V16H199V21H204V37H199V42H169V33H193V26H174V21H169V5H174Z"/>
+                    </g>
+                </svg>
+            </h1>
+            <div class="readout">
+                <div class="score">Score <output id="score">0</output></div>
+                <div class="best">Best <output id="best">0</output></div>
+                <div>Level <output id="level">1</output></div>
+                <div>Lines <output id="lines">0</output></div>
+            </div>
+            <p class="bonus"><span aria-hidden="true">★</span> Clear a star’s row for <strong>100 bonus points</strong>.</p>
+        </section>
+
+        <section class="well-frame" aria-label="Game">
+            <canvas id="board" width="600" height="1200" aria-label="Falling blocks playfield"></canvas>
+            <div class="prompt">
+                <p id="status" role="status">Ready?</p>
+                <button id="play">Start game</button>
+            </div>
+        </section>
+
+        <aside class="guide">
+            <div class="preview">
+                Next
+                <canvas id="next" width="300" height="180" aria-label="Next piece"></canvas>
+            </div>
+            <section class="keys">
+                <h2>Controls</h2>
+                <div>Move <span><kbd>←</kbd> <kbd>→</kbd></span></div>
+                <div>Rotate <kbd>↑</kbd></div>
+                <div>Soft drop <kbd>↓</kbd></div>
+                <div>Hard drop <kbd>Space</kbd></div>
+                <div>Pause <kbd>P</kbd></div>
+                <div>Restart <kbd>R</kbd></div>
+            </section>
+            <div class="actions">
+                <button id="pause" disabled>Pause</button>
+                <button data-action="restart">Restart</button>
+            </div>
+        </aside>
+        <div class="touch">
+            <button data-action="left" aria-label="Move left">←</button>
+            <button data-action="right" aria-label="Move right">→</button>
+            <button data-action="rotate" aria-label="Rotate">↻</button>
+            <button data-action="down" aria-label="Soft drop">↓</button>
+            <button data-action="drop">Drop</button>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/terits.js" asp-append-version="true"></script>
+}

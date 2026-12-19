@@ -8,7 +8,8 @@
     <title>@ViewData["Title"] - WeekDayWebApplication</title>
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
 </head>
 <body>
     <nav class="navbar navbar-inverse navbar-fixed-top">
@@ -20,7 +21,7 @@
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand">WeekDayWebApplication</a>
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand">WeekDay<span class="hidden-sm">WebApplication</span></a>
             </div>
             <div class="navbar-collapse collapse">
                 <ul class="nav navbar-nav">
@@ -28,6 +29,9 @@
                     <li><a asp-area="" asp-controller="Home" asp-action="PwdHash">PwdHash</a></li>
                     <li><a asp-area="" asp-controller="Data" asp-action="Index">Save data using ajax</a></li>
                     <li><a asp-area="" asp-controller="Data" asp-action="ShowData">Show saved data</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Terits">Terits</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Pacman">pacman</a></li>
+                    <li><a asp-area="" asp-controller="Home" asp-action="Starinvader">starinvader</a></li>
                 </ul>
             </div>
         </div>

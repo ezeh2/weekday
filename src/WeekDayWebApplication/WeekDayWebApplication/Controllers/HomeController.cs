@@ -56,6 +56,21 @@ namespace WeekDayWebApplication.Controllers
             return View("PwdHash");
         }
 
+        public IActionResult Terits()
+        {
+            return View();
+        }
+
+        public IActionResult Pacman()
+        {
+            return View();
+        }
+
+        public IActionResult Starinvader()
+        {
+            return View();
+        }
+
         public IActionResult About()
         {
             ViewData["Message"] = "Your application description page.";
