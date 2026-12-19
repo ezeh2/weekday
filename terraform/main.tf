@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">=0.12"
+  required_version = ">= 1.0"
 
   required_providers {
     azapi = {
@@ -8,7 +8,7 @@ terraform {
     }
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~>3.0"
+      version = "~> 4.54"
     }
     random = {
       source  = "hashicorp/random"
@@ -36,8 +36,8 @@ resource "azurerm_service_plan" "weekday_plan" {
   name                = "weekday-2025-plan"
   resource_group_name = azurerm_resource_group.rg2025.name
   location            = azurerm_resource_group.rg2025.location
-  os_type            = "Linux"
-  sku_name           = "F1"  # Free tier
+  os_type             = "Linux"
+  sku_name            = "F1" # Free tier
 }
 
 # Create the App Service (Web App)
@@ -49,17 +49,17 @@ resource "azurerm_linux_web_app" "weekday_app" {
 
   site_config {
     application_stack {
-      dotnet_version = "8.0"  # Using .NET 8.0
+      dotnet_version = "10.0"
     }
-    always_on = false  # Must be false for Free tier
+    always_on = false # Must be false for Free tier
     # Enable WebSocket support if needed by your ASP.NET app
     websockets_enabled = true
   }
 
   app_settings = {
-    "WEBSITE_RUN_FROM_PACKAGE"             = "1"  # Enable running from a package URL
-    "ASPNETCORE_ENVIRONMENT"               = "Production"
-    "WEBSITE_TIME_ZONE"                    = "UTC"
+    "WEBSITE_RUN_FROM_PACKAGE"            = "1" # Enable running from a package URL
+    "ASPNETCORE_ENVIRONMENT"              = "Production"
+    "WEBSITE_TIME_ZONE"                   = "UTC"
     "ASPNETCORE_FORWARDEDHEADERS_ENABLED" = "true"
   }
 

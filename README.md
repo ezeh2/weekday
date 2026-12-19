@@ -4,6 +4,24 @@ It has following features:
 * Weekdays of a entered date is shown
 * Generating a hash from a password+hostname. This allows to generate different hashed passwords for different websites from the same base password.
 
+## Local build and tests
+
+Use the .NET 10 SDK. Run these commands from the repository root.
+
+```bash
+dotnet build src/WeekDayWebApplication/WeekDayWebApplication.sln -c Release
+dotnet test src/WeekDayWebApplication/WeekDayWebApplication.sln -c Release --no-build
+dotnet run --project src/WeekDayWebApplication/WeekDayWebApplication --no-launch-profile --urls http://127.0.0.1:5080
+```
+
+The integration tests run the application in memory and require no Azure credentials.
+The Docker image listens on port 80. To run it locally, use
+
+```bash
+docker build -t weekday:local .
+docker run --rm -p 127.0.0.1:5080:80 weekday:local
+```
+
 # Demonstration of Security Features
 Following response headers are used (please see GlobalActionFilter.cs):
 * X-XSS-Protection
