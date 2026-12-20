@@ -15,6 +15,15 @@ dotnet run --project src/WeekDayWebApplication/WeekDayWebApplication --no-launch
 ```
 
 The integration tests run the application in memory and require no Azure credentials.
+
+## Azure deployment and Docker
+
+Terraform manages the existing Azure resources in `WebAppService1`. The web
+application is deployed separately as a ZIP archive using `deploy.sh`; Azure
+does not run the app from a Docker image. Docker is available for local testing
+with the `Dockerfile` and the commands below. `deploy-container.sh` is not part
+of the current Azure deployment workflow.
+
 The Docker image listens on port 80. To run it locally, use
 
 ```bash
