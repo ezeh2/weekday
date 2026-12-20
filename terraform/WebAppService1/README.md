@@ -15,9 +15,23 @@ Terraform reads these existing resources without managing them.
 
 The configuration does not create a resource group or App Service plan.
 
+## Remote state
+
+Terraform state is stored in the private Azure Blob container `tfstate` in the
+`common` resource group. The `azurerm` backend uses Azure CLI authentication
+with Microsoft Entra ID. The signed-in identity needs `Storage Blob Data
+Contributor` on the container. Do not store a local state file in the repository.
+
+The storage account and container can be created with
+`common/setup-azure-state.sh`. To upload a copy of an existing state file, pass
+its path as the script's optional argument. The script refuses to overwrite an
+existing state blob. After the backend is configured, use
+`terraform init -reconfigure` after uploading a state file to the blob, or
+`terraform init -migrate-state` to let Terraform copy a local state file.
+
 ## Application Insights workspace
 
-Application Insights is configured to use `LogAnalyticsWS1` in `WebAppService1`. The workspace reference uses the managed workspace resource ID. Azure currently has a different, stale workspace ID on the Application Insights component, so the import plan will show an in-place workspace-link update. Applying that plan reconnects Application Insights to `LogAnalyticsWS1`.
+Application Insights is configured to use `LogAnalyticsWS1` in `WebAppService1`. The workspace reference uses the managed workspace resource ID.
 
 ## Sensitive settings
 
@@ -37,8 +51,7 @@ terraform validate
 terraform plan
 ```
 
-The first plan includes three imports. Review every proposed change. Running `terraform plan` is read-only and does not place the resources into Terraform state. An approved `terraform apply` performs the imports and any planned changes.
-
-With AzureRM 4.81.0, the initial plan reported `3 to import, 0 to add, 1 to change, 0 to destroy`. The one in-place item marked the unchanged `APPINSIGHTS_INSTRUMENTATIONKEY` value as sensitive in Terraform state. The next plan also includes the requested in-place Application Insights workspace reconnection. No resource replacement or deletion is intended.
-
-Do not apply this configuration merely to test it. The generated files intentionally preserve the current values, including `https_only = false`, HTTP/2 disabled, SCM minimum TLS 1.0, and FTP/FTPS allowed. Security improvements should be reviewed and applied as a separate change.
+Terraform currently manages the existing web app, Application Insights
+component, and Log Analytics workspace. The resource group and App Service plan
+are data sources only. Plans are read-only; review any proposed changes before
+applying them.
