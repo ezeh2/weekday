@@ -1,0 +1,11 @@
+{
+  "name": "weekday-web-application-assets",
+  "private": true,
+  "description": "Versioned browser libraries served by the WeekDay web application",
+  "dependencies": {
+    "bootstrap": "5.3.9",
+    "jquery": "3.8.0",
+    "jquery-validation": "1.22.1",
+    "jquery-validation-unobtrusive": "4.0.0"
+  }
+}

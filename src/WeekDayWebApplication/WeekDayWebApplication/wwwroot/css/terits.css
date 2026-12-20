@@ -4,7 +4,7 @@ body {
     padding-bottom: 0;
 }
 
-.navbar-inverse .navbar-nav a[href$="/Terits"] {
+.navbar-dark .navbar-nav a[href$="/Terits"] {
     color: #70f7ff;
     box-shadow: inset 0 -3px #70f7ff;
 }
