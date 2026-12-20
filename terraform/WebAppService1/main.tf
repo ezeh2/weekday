@@ -67,8 +67,8 @@ resource "azurerm_windows_web_app" "weekday" {
   site_config {
     always_on                = false
     ftps_state               = "AllAllowed"
-    http2_enabled            = false
-    minimum_tls_version      = "1.2"
+    http2_enabled            = true
+    minimum_tls_version      = "1.3"
     remote_debugging_enabled = false
     scm_minimum_tls_version  = "1.0"
     use_32_bit_worker        = true
