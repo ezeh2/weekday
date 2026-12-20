@@ -13,6 +13,16 @@
 /src/WeekDayWebApplication/WeekDayWebApplication/Properties/PublishProfiles
 /.vs
 weekday_publish.zip
+*.zip-old*
 /publish/
+
+# Terraform local state and working directories
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
 
 
