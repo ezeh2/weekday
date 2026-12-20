@@ -39,13 +39,19 @@ Following response headers are used (please see GlobalActionFilter.cs):
 * Content-Security-Policy
 * Strict-Transport-Security
 
-# TODO: Properly Configuring caching for ASP.NET Core Application
-To make sure sure that changed JS- and CSS-Files are loaded after an ASP.NET is updated on IIS,
-following response-header is added:
-* Cache-Control: no-cache
+## Static asset caching
 
-This has to be configured in web.config because JS- and CSS-Files are served directly by IIS outside of the ASP.NET MVC.
+An Azure check on 2026-12-20 found that the app's own CSS and JavaScript
+references use ASP.NET Core's `asp-append-version` tag helper. When `site.js`
+was changed and deployed, its URL changed, and the page referenced the new URL.
+The temporary change was then reverted and redeployed.
 
-* [Mozilla Cache Control](https://developer.mozilla.org/de/docs/Web/HTTP/Headers/Cache-Control)
-* [Microsoft Client Cache](https://docs.microsoft.com/en-us/iis/configuration/system.webserver/staticcontent/clientcache)
+The local jQuery, Bootstrap, and validation assets use stable, unversioned
+URLs. Their responses included `ETag` and `Last-Modified` headers but no
+`Cache-Control` header. A conditional request with the current ETag returned
+304; a request with the old ETag after the test deployment returned 200 with
+the changed asset. The `If-Modified-Since` result was inconsistent during the
+test, so content-versioned URLs are the clearer update mechanism for these
+assets too.
+
 
