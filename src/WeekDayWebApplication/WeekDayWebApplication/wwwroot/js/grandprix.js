@@ -285,8 +285,10 @@
     }
 
     function projectRoad() {
-        const baseIndex = Math.floor(mod(playerDistance, track.length) / segmentLength);
-        const basePercent = mod(playerDistance, segmentLength) / segmentLength;
+        const trackDistance = mod(playerDistance, track.length);
+        const lapOffset = playerDistance - trackDistance;
+        const baseIndex = Math.floor(trackDistance / segmentLength);
+        const basePercent = mod(trackDistance, segmentLength) / segmentLength;
         const playerY = track.segments[baseIndex].y;
         const cameraZ = playerDistance - cameraDistance;
         let x = 0;
@@ -296,8 +298,8 @@
             const index = (baseIndex + n) % track.segments.length;
             const nextIndex = (index + 1) % track.segments.length;
             const wrapped = index < baseIndex ? track.length : 0;
-            const z1 = index * segmentLength + wrapped;
-            let z2 = nextIndex * segmentLength + (nextIndex <= baseIndex ? track.length : 0);
+            const z1 = lapOffset + index * segmentLength + wrapped;
+            let z2 = lapOffset + nextIndex * segmentLength + (nextIndex <= baseIndex ? track.length : 0);
             if (z2 <= z1) z2 += track.length;
             const segment = track.segments[index];
             const p1 = project(0, segment.y, z1, playerX * roadWidth - x, playerY + cameraHeight, cameraZ);
