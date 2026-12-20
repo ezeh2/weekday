@@ -1,0 +1,180 @@
+body {
+    min-height: 100vh;
+    padding-bottom: 0;
+    color: #f5f7fb;
+    background:
+        radial-gradient(circle at 18% 8%, #31394a 0, transparent 32%),
+        linear-gradient(145deg, #10141b, #07090e 65%);
+}
+
+.body-content { width: 100%; padding: 0; }
+.body-content > hr { display: none; }
+footer { padding: 16px; color: #8c939f; text-align: center; font-size: 12px; }
+.navbar-nav a[href$="/GrandPrix"] { color: #fff !important; box-shadow: inset 0 -3px #ff3b30; }
+
+.grand-prix {
+    --red: #ff3b30;
+    --panel: #151a22eb;
+    width: min(1180px, calc(100% - 28px));
+    margin: auto;
+    padding: 28px 0 18px;
+    font: 15px/1.45 "Helvetica Neue", Arial, sans-serif;
+}
+
+.race-header,
+.race-actions,
+.race-dashboard,
+.race-help,
+.race-help div,
+.speed {
+    display: flex;
+    align-items: center;
+}
+
+.race-header { justify-content: space-between; margin-bottom: 16px; }
+.eyebrow {
+    margin: 0 0 2px;
+    color: #aab0bb;
+    font: 700 11px/1.4 monospace;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+.race-header h1 {
+    margin: 0;
+    font: italic 1000 clamp(32px, 5vw, 52px)/.95 Arial, sans-serif;
+    letter-spacing: -.06em;
+    text-transform: uppercase;
+}
+.race-header h1 em { color: var(--red); }
+.race-actions { gap: 8px; }
+.grand-prix button {
+    border: 1px solid #4a5260;
+    border-radius: 8px;
+    padding: 9px 16px;
+    color: #f3f5f8;
+    background: #202630;
+    font-weight: 700;
+}
+.grand-prix button:hover:enabled { border-color: #fff; }
+.grand-prix button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.grand-prix button:disabled { opacity: .45; }
+
+.race-shell {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #47505d;
+    border-radius: 14px 14px 0 0;
+    background: #7bb5d4;
+    box-shadow: 0 22px 60px #0008;
+}
+#raceCanvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.race-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 15px;
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(#080b13c7, #080b13ed);
+    backdrop-filter: blur(3px);
+}
+.race-overlay[hidden] { display: none; }
+.race-overlay h2 { margin: 0; font: 800 clamp(24px, 4vw, 42px)/1.1 Arial; }
+.track-picker { display: grid; grid-template-columns: repeat(3, minmax(150px, 210px)); gap: 10px; }
+.track-picker .track { display: grid; gap: 3px; padding: 13px; text-align: left; }
+.track-picker .track.active { border-color: var(--red); background: #40201f; box-shadow: inset 0 0 0 1px var(--red); }
+.track-picker strong { font-size: 15px; }
+.track-picker span { color: #aeb5c0; font-size: 12px; font-weight: 400; }
+.grand-prix .race-start {
+    min-width: 190px;
+    border: 0;
+    padding: 12px 24px;
+    color: white;
+    background: var(--red);
+    box-shadow: inset 0 -4px #8a1711;
+    font-size: 17px;
+}
+.race-start::before { content: "▶"; margin-right: 9px; font-size: .8em; }
+.race-countdown {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: white;
+    font: italic 1000 clamp(54px, 12vw, 130px)/1 Arial;
+    text-shadow: 0 5px 0 #101218, 0 0 30px #000;
+}
+
+.race-dashboard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid #39414c;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    background: var(--panel);
+}
+.race-dashboard > div { min-height: 71px; padding: 12px 18px; border-right: 1px solid #333a45; }
+.race-dashboard > div:last-child { border: 0; }
+.race-dashboard span,
+.race-dashboard output {
+    display: block;
+    color: #9da6b3;
+    font: 700 11px/1.3 monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.race-dashboard output { padding-top: 4px; color: white; font-size: 20px; letter-spacing: 0; }
+.race-dashboard .speed { display: grid; grid-template-columns: 1fr auto; }
+.speed span { grid-column: 1 / -1; }
+.speed output { color: #ff665e; font-size: 27px; }
+.speed small { align-self: end; padding-bottom: 4px; color: #999; }
+.race-help {
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 17px;
+    color: #b8bec8;
+}
+.race-help div { gap: 5px; }
+.race-help span { margin-right: 4px; font-size: 13px; }
+.race-help kbd {
+    min-width: 28px;
+    padding: 2px 6px;
+    border: 1px solid #444c59;
+    border-bottom-width: 3px;
+    border-radius: 5px;
+    color: #fff;
+    background: #20252e;
+    text-align: center;
+    font: 700 14px/1.4 monospace;
+}
+.race-help p { margin: 0 0 0 auto; font-size: 13px; }
+
+@media (max-width: 820px) {
+    .grand-prix { width: calc(100% - 16px); padding-top: 18px; }
+    .race-dashboard { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .race-dashboard > div { min-height: 60px; padding: 8px 6px; text-align: center; }
+    .race-dashboard output { font-size: 14px; }
+    .speed output { font-size: 20px; }
+    .speed small { display: none; }
+    .race-help { justify-content: center; }
+    .race-help p { width: 100%; margin: 4px 0 0; text-align: center; }
+}
+
+@media (max-width: 620px) {
+    .race-header { flex-wrap: wrap; gap: 10px; }
+    .race-actions button { padding: 7px 10px; }
+    .race-overlay { gap: 5px; padding: 8px; }
+    .race-overlay .eyebrow { display: none; }
+    .race-overlay h2 { font-size: 19px; }
+    .track-picker { grid-template-columns: repeat(3, 1fr); width: 100%; gap: 5px; }
+    .track-picker .track { padding: 7px 4px; text-align: center; }
+    .track-picker strong { font-size: 11px; }
+    .track-picker span { display: none; }
+    .grand-prix .race-start { min-width: 150px; padding: 8px 16px; font-size: 14px; }
+    .race-dashboard span { font-size: 8px; letter-spacing: .03em; }
+    .race-dashboard output { font-size: 12px; }
+    .race-help { gap: 8px 14px; }
+}

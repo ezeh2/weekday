@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Grand Prix";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/grandprix.css" asp-append-version="true" />
+}
+
+<main class="grand-prix">
+    <header class="race-header">
+        <div>
+            <p class="eyebrow">Original circuit racing</p>
+            <h1>Grand <em>Prix</em></h1>
+        </div>
+        <div class="race-actions">
+            <button id="racePause" disabled>Pause</button>
+            <button id="raceRestart">Restart</button>
+        </div>
+    </header>
+
+    <section class="race-shell">
+        <canvas id="raceCanvas" width="1280" height="720" aria-label="Grand Prix race"></canvas>
+
+        <div class="race-overlay" id="raceOverlay">
+            <p class="eyebrow">Three laps · six rivals</p>
+            <h2 id="raceStatus">Choose a circuit</h2>
+            <div class="track-picker" role="group" aria-label="Circuit">
+                <button class="track active" data-track="harbor">
+                    <strong>Harbor Sprint</strong><span>Fast · sweeping</span>
+                </button>
+                <button class="track" data-track="alpine">
+                    <strong>Alpine Circuit</strong><span>Technical · hilly</span>
+                </button>
+                <button class="track" data-track="desert">
+                    <strong>Desert Ring</strong><span>Long · high speed</span>
+                </button>
+            </div>
+            <button class="race-start" id="raceStart">Start race</button>
+        </div>
+
+        <div class="race-countdown" id="raceCountdown" aria-live="polite"></div>
+    </section>
+
+    <section class="race-dashboard" aria-label="Race information">
+        <div><span>Position</span><output id="racePosition">1 / 7</output></div>
+        <div><span>Lap</span><output id="raceLap">1 / 3</output></div>
+        <div class="speed"><span>Speed</span><output id="raceSpeed">0</output><small>km/h</small></div>
+        <div><span>Time</span><output id="raceTime">00:00.000</output></div>
+        <div><span>Best lap</span><output id="raceBest">--:--.---</output></div>
+    </section>
+
+    <section class="race-help">
+        <div><span>Steer</span><kbd>←</kbd><kbd>→</kbd></div>
+        <div><span>Accelerate</span><kbd>↑</kbd></div>
+        <div><span>Brake</span><kbd>↓</kbd></div>
+        <div><span>Pause</span><kbd>P</kbd></div>
+        <p>Stay on the racing line, slip past six computer-controlled rivals, and finish three laps first.</p>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/grandprix.js" asp-append-version="true"></script>
+}

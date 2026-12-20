@@ -28,6 +28,7 @@ public class WebApplicationTests : IClassFixture<WebApplicationFactory<Program>>
     [InlineData("/Home/Terits", "Start game")]
     [InlineData("/Home/Pacman", "Firefly")]
     [InlineData("/Home/Starinvader", "Orbit")]
+    [InlineData("/Home/GrandPrix", "Choose a circuit")]
     [InlineData("/Data", "Send Data")]
     [InlineData("/Data/ShowData", "Open Data.txt")]
     public async Task PagesRender(string path, string expected)
@@ -70,6 +71,7 @@ public class WebApplicationTests : IClassFixture<WebApplicationFactory<Program>>
     [InlineData("/Home/Terits", "/js/terits.js")]
     [InlineData("/Home/Pacman", "/js/pacman.js")]
     [InlineData("/Home/Starinvader", "/js/starinvader.js")]
+    [InlineData("/Home/GrandPrix", "/js/grandprix.js")]
     public async Task PageScriptsLoadAfterBundledJQuery(string path, string script)
     {
         var html = await client.GetStringAsync(path, TestContext.Current.CancellationToken);
