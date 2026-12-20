@@ -1,0 +1,8 @@
+# The defaults match the resources observed in Azure on 2026-12-20.
+# Override the subscription only when running against a different environment.
+subscription_id = "b5757762-97c0-4d79-998f-2bc5ee4044e0"
+
+# Put secret values in an uncommitted terraform.tfvars file or inject them with
+# TF_VAR_sensitive_app_settings. No additional secret settings existed when the
+# configuration was generated.
+sensitive_app_settings = {}
