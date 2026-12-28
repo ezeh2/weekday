@@ -13,13 +13,18 @@ namespace WeekDayWebApplication.Controllers
     {
         public IActionResult Index()
         {
+            return View();
+        }
+
+        public IActionResult Weekday()
+        {
             DateTime dt = DateTime.Now;
             CalculateModel calculateModel = new CalculateModel();
             calculateModel.Message = "Bitte geben Sie ein Datum ein.";
             calculateModel.Day = dt.Day;
             calculateModel.Month = dt.Month;
             calculateModel.Year = dt.Year;
-            return View("Index", calculateModel);
+            return View(calculateModel);
         }
 
         [HttpPost]
@@ -48,8 +53,14 @@ namespace WeekDayWebApplication.Controllers
                 }
             }
 
-            return View("Index", calculateModel);
+            return View("Weekday", calculateModel);
         }
+
+        public IActionResult Tools() => View();
+
+        public IActionResult Games() => View();
+
+        public IActionResult Animations() => View();
 
         public IActionResult PwdHash()
         {

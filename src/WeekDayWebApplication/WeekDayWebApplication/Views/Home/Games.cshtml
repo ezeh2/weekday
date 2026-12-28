@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Games";
+}
+<main class="section-page">
+    <a class="back-link" asp-action="Index">← Home</a>
+    <p class="overview-eyebrow">02 · Play</p>
+    <h1>Games</h1>
+    <p class="section-intro">Pick a game and play right in your browser.</p>
+    <div class="section-items">
+        <a class="section-item" asp-action="Terits"><span class="item-index">01</span><span><strong>Terits</strong><small>Stack pieces and clear rows.</small></span><span class="item-arrow">→</span></a>
+        <a class="section-item" asp-action="Pacman"><span class="item-index">02</span><span><strong>pacman</strong><small>Find your way through the maze.</small></span><span class="item-arrow">→</span></a>
+        <a class="section-item" asp-action="Starinvader"><span class="item-index">03</span><span><strong>starinvader</strong><small>Defend against the incoming orbit.</small></span><span class="item-arrow">→</span></a>
+        <a class="section-item" asp-action="GrandPrix"><span class="item-index">04</span><span><strong>Grand Prix</strong><small>Choose a circuit and race.</small></span><span class="item-arrow">→</span></a>
+    </div>
+</main>

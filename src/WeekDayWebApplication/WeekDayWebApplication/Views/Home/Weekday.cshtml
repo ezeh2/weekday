@@ -1,0 +1,28 @@
+@model CalculateModel
+@{
+    ViewData["Title"] = "Weekday calculator";
+}
+<main class="section-page">
+    <a class="back-link" asp-action="Tools">← Tools &amp; pages</a>
+    <h1>Weekday calculator</h1>
+    <p class="section-intro">Enter a date to find its weekday.</p>
+    <div class="calculator-panel">
+        <div class="alert alert-primary" role="status">@Model.Message</div>
+        <form method="POST" asp-action="Calculate">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label for="day">Tag</label>
+                <input type="number" class="form-control" name="day" id="day" value="@Model.Day" placeholder="Tag" min="1" max="31">
+            </div>
+            <div class="form-group">
+                <label for="month">Monat</label>
+                <input type="number" class="form-control" name="month" id="month" value="@Model.Month" placeholder="Monat" min="1" max="12">
+            </div>
+            <div class="form-group">
+                <label for="year">Jahr</label>
+                <input type="number" class="form-control" name="year" id="year" value="@Model.Year" placeholder="Jahr" min="1900">
+            </div>
+            <button type="submit" class="btn btn-primary">Wochentag</button>
+        </form>
+    </div>
+</main>

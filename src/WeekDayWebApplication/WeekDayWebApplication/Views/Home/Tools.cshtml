@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Tools & pages";
+}
+<main class="section-page">
+    <a class="back-link" asp-action="Index">← Home</a>
+    <p class="overview-eyebrow">01 · Useful things</p>
+    <h1>Tools &amp; pages</h1>
+    <p class="section-intro">Handy utilities and small web experiments.</p>
+    <div class="section-items">
+        <a class="section-item" asp-action="Weekday"><span class="item-index">01</span><span><strong>Weekday calculator</strong><small>Find the weekday for a date.</small></span><span class="item-arrow">→</span></a>
+        <a class="section-item" asp-action="PwdHash"><span class="item-index">02</span><span><strong>PwdHash</strong><small>Generate a site-specific password.</small></span><span class="item-arrow">→</span></a>
+        <a class="section-item" asp-controller="Data" asp-action="Index"><span class="item-index">03</span><span><strong>Save data using ajax</strong><small>Send data to the application.</small></span><span class="item-arrow">→</span></a>
+        <a class="section-item" asp-controller="Data" asp-action="ShowData"><span class="item-index">04</span><span><strong>Show saved data</strong><small>View the saved data file.</small></span><span class="item-arrow">→</span></a>
+    </div>
+</main>

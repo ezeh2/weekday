@@ -1,32 +1,55 @@
-﻿@{
-    ViewData["Title"] = "Enter a date";
+@{
+    ViewData["Title"] = "Explore";
 }
-<div class="container">
-    <h2>@ViewData["Title"]</h2>
 
-    @model CalculateModel
-    <div class="alert alert-primary" role="alert">
-        @Model.Message
+<main class="home-overview">
+    <header class="overview-intro">
+        <p class="overview-eyebrow">Welcome to WeekDay</p>
+        <h1>Small tools, arcade games, and interactive worlds.</h1>
+        <p>Choose a section to explore.</p>
+    </header>
+
+    <div class="overview-grid">
+        <section class="overview-card overview-card-tools">
+            <div class="overview-card-icon" aria-hidden="true">✦</div>
+            <p class="overview-eyebrow">01 · Useful things</p>
+            <h2>Tools &amp; pages</h2>
+            <p>Handy utilities and small web experiments.</p>
+            <ul class="overview-links">
+                <li><a asp-action="Weekday">Weekday calculator</a></li>
+                <li><a asp-action="PwdHash">PwdHash</a></li>
+                <li><a asp-controller="Data" asp-action="Index">Save data using ajax</a></li>
+                <li><a asp-controller="Data" asp-action="ShowData">Show saved data</a></li>
+            </ul>
+            <a class="overview-cta" asp-action="Tools">Explore tools <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="overview-card overview-card-games">
+            <div class="overview-card-icon" aria-hidden="true">▣</div>
+            <p class="overview-eyebrow">02 · Play</p>
+            <h2>Games</h2>
+            <p>Pick a game and play right in your browser.</p>
+            <ul class="overview-links">
+                <li><a asp-action="Terits">Terits</a></li>
+                <li><a asp-action="Pacman">pacman</a></li>
+                <li><a asp-action="Starinvader">starinvader</a></li>
+                <li><a asp-action="GrandPrix">Grand Prix</a></li>
+            </ul>
+            <a class="overview-cta" asp-action="Games">Explore games <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="overview-card overview-card-animations">
+            <div class="overview-card-icon" aria-hidden="true">◌</div>
+            <p class="overview-eyebrow">03 · Discover</p>
+            <h2>Animations</h2>
+            <p>Explore four playful scenes and interactive worlds.</p>
+            <ul class="overview-links">
+                <li><a href="/animations/Milo.html">Milo · 3D</a></li>
+                <li><a href="/animations/Milo-Zuhause.html">Milo · Zuhause</a></li>
+                <li><a href="/animations/Milo-Hof.html">Milo · Almhof</a></li>
+                <li><a href="/animations/Trimmis.html">Trimmis · Nebeltal</a></li>
+            </ul>
+            <a class="overview-cta" asp-action="Animations">Explore animations <span aria-hidden="true">→</span></a>
+        </section>
     </div>
-
-    <form method="POST" action="/Home/Calculate">
-        @Html.AntiForgeryToken()
-        <div class="form-group">
-            <label for="exampleInputEmail1">Tag</label>
-            <input type="number" class="form-control" name="day" id="day" value=@Model.Day aria-describedby="" placeholder="Tag" min="1" max="31">
-            <small id="emailHelp" class="form-text text-muted">.</small>
-        </div>
-        <div class="form-group">
-            <label for="exampleInputEmail1">Monat</label>
-            <input type="number" class="form-control" name="month" id="month" value=@Model.Month aria-describedby="" placeholder="Monat" min="1" max="12">
-            <small id="emailHelp" class="form-text text-muted">.</small>
-        </div>
-        <div class="form-group">
-            <label for="exampleInputEmail1">Jahr</label>
-            <input type="number" class="form-control" name="year" id="year" value=@Model.Year aria-describedby="" placeholder="Jahr" min="1900">
-            <small id="emailHelp" class="form-text text-muted">.</small>
-        </div>
-        <button type="submit" class="btn btn-primary">Wochentag</button>
-    </form>
-</div>
-
+</main>

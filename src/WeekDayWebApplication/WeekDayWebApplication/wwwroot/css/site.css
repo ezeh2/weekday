@@ -3,6 +3,8 @@ for details on configuring this project to bundle and minify static web assets. 
 body {
     padding-top: 70px;
     padding-bottom: 20px;
+    color: #17212b;
+    background: #f5f7fa;
 }
 
 /* Wrapping element */
@@ -10,6 +12,162 @@ body {
 .body-content {
     padding-left: 15px;
     padding-right: 15px;
+}
+
+.home-overview,
+.section-page {
+    max-width: 1180px;
+    margin: 38px auto 64px;
+}
+
+.overview-intro {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.overview-eyebrow {
+    margin: 0 0 10px;
+    color: #627184;
+    font-size: .76rem;
+    font-weight: 750;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.overview-intro h1,
+.section-page h1 {
+    margin: 0;
+    color: #15243a;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+}
+
+.overview-intro > p:last-child,
+.section-intro {
+    margin: 14px 0 0;
+    color: #657286;
+    font-size: 1.08rem;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.overview-card {
+    --card-accent: #3977d5;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--card-accent);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 10px 28px #1c31500b;
+}
+
+.overview-card-tools { --card-accent: #3977d5; }
+.overview-card-games { --card-accent: #d56b39; }
+.overview-card-animations { --card-accent: #548c70; }
+
+.overview-card-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 23px;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--card-accent);
+    background: color-mix(in srgb, var(--card-accent) 11%, white);
+    font-size: 1.5rem;
+}
+
+.overview-card h2 {
+    margin: 0;
+    color: #17263b;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.overview-card > p:not(.overview-eyebrow) {
+    min-height: 48px;
+    margin: 9px 0 14px;
+    color: #657286;
+}
+
+.overview-links {
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.overview-links li + li { border-top: 1px solid #edf0f4; }
+.overview-links a { display: block; padding: 9px 0; color: #34445b; text-decoration: none; }
+.overview-links a:hover,
+.overview-links a:focus { color: var(--card-accent); }
+
+.overview-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f4;
+    color: var(--card-accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.overview-cta:hover,
+.overview-cta:focus { color: #17263b; text-decoration: none; }
+
+.section-page { max-width: 850px; }
+.back-link { display: inline-block; margin-bottom: 34px; color: #56667b; text-decoration: none; }
+.back-link:hover,
+.back-link:focus { color: #17263b; }
+.section-page h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.section-items { display: grid; gap: 12px; margin-top: 32px; }
+.section-item {
+    display: grid;
+    grid-template-columns: 42px 1fr 24px;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #17263b;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.section-item:hover,
+.section-item:focus { transform: translateY(-2px); border-color: #9db8dd; box-shadow: 0 8px 20px #1c31500c; color: #17263b; text-decoration: none; }
+.item-index { color: #8794a5; font-size: .78rem; font-weight: 700; }
+.section-item strong,
+.section-item small { display: block; }
+.section-item small { margin-top: 4px; color: #6b788a; }
+.item-arrow { color: #3977d5; font-size: 1.2rem; text-align: right; }
+.calculator-panel { max-width: 580px; margin-top: 30px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 14px; background: white; }
+.calculator-panel .form-group { margin-bottom: 16px; }
+
+@media (max-width: 900px) {
+    .overview-grid { grid-template-columns: 1fr 1fr; }
+    .overview-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 620px) {
+    .home-overview,
+    .section-page { margin-top: 24px; }
+    .overview-intro { margin-bottom: 28px; text-align: left; }
+    .overview-grid { grid-template-columns: 1fr; gap: 14px; }
+    .overview-card:last-child { grid-column: auto; }
+    .overview-card { padding: 21px; }
+    .overview-card > p:not(.overview-eyebrow) { min-height: 0; }
+    .section-item { grid-template-columns: 32px 1fr 20px; gap: 11px; padding: 16px; }
 }
 
 /* Carousel */
